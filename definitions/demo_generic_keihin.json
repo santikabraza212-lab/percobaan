@@ -1,0 +1,110 @@
+{
+  "format": "honda-remap-def/1",
+  "name": "DEMO_Generic_Keihin_64K",
+  "vehicle": "CONTOH SIMULASI — bukan definisi pabrik motor tertentu",
+  "ecu_id": "SIM-KEIHIN-64K",
+  "rom_size": 65536,
+  "notes": "Definisi contoh untuk mencoba aplikasi tanpa ECU sungguhan. JANGAN dipakai untuk flash motor. Untuk motor asli, muat file .XDF yang sesuai ROM ID dari HondaECU-1/xdfs atau buat definisi sendiri.",
+  "checksum": {
+    "algorithm": "honda8",
+    "offset": "0xFFFE",
+    "size": 1,
+    "start": "0x0000",
+    "end": "0xFFFE",
+    "note": "Checksum 8-bit two's complement pada byte terakhir (contoh)"
+  },
+  "protocol": {
+    "baud": 10400,
+    "init": "honda_kline",
+    "read_block": 12,
+    "write_block": 128,
+    "flash_start": 0,
+    "read_command": "828200",
+    "write_command": "7e"
+  },
+  "tables": [
+    {
+      "name": "RPM Limiter",
+      "title": "RPM Limiter (Rev Cut)",
+      "category": "Limiters",
+      "address": "0x1A20",
+      "rows": 1,
+      "cols": 1,
+      "element_bits": 16,
+      "equation": "X",
+      "min": 6000,
+      "max": 14000,
+      "units": "RPM",
+      "description": "Batas putaran mesin maksimum (contoh)"
+    },
+    {
+      "name": "Target Idle",
+      "title": "Target Idle Speed",
+      "category": "Limiters",
+      "address": "0x1B00",
+      "rows": 1,
+      "cols": 1,
+      "element_bits": 16,
+      "equation": "X",
+      "min": 800,
+      "max": 3000,
+      "units": "RPM"
+    },
+    {
+      "name": "Fuel Map",
+      "title": "Fuel Injection Duration (TPS vs RPM)",
+      "category": "Fuel",
+      "address": "0x2000",
+      "rows": 16,
+      "cols": 16,
+      "element_bits": 8,
+      "equation": "X * 20",
+      "min": 200,
+      "max": 5100,
+      "units": "us",
+      "description": "Durasi injeksi (mikrodetik) berdasarkan TPS (baris) dan RPM (kolom)",
+      "x_axis": {
+        "name": "Axis RPM",
+        "address": "0x1F00",
+        "count": 16,
+        "element_bits": 16,
+        "equation": "X / 2"
+      },
+      "y_axis": {
+        "name": "Axis TPS",
+        "address": "0x1F20",
+        "count": 16,
+        "element_bits": 8,
+        "equation": "X * 6.25"
+      }
+    },
+    {
+      "name": "Ignition Map",
+      "title": "Ignition Advance (TPS vs RPM)",
+      "category": "Ignition",
+      "address": "0x2200",
+      "rows": 16,
+      "cols": 16,
+      "element_bits": 8,
+      "equation": "X * 0.5 - 5",
+      "min": -5,
+      "max": 40,
+      "units": "deg BTDC",
+      "description": "Sudut maju pengapian (derajat sebelum TMA)",
+      "x_axis": {
+        "name": "Axis RPM",
+        "address": "0x1F00",
+        "count": 16,
+        "element_bits": 16,
+        "equation": "X / 2"
+      },
+      "y_axis": {
+        "name": "Axis TPS",
+        "address": "0x1F20",
+        "count": 16,
+        "element_bits": 8,
+        "equation": "X * 6.25"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# GUI memakai tkinter (bawaan Python 3.10+), tidak butuh PyQt/wx.
+# Diperlukan hanya untuk koneksi hardware K-Line via COM port:
+pyserial>=3.5
+
+# Opsional: kontrol bitbang FTDI presisi tinggi (driver libusbK via Zadig),
+# sesuai HondaECU-1/README.md. Tidak wajib bila memakai USB-K-Line + pyserial.
+# pylibftdi>=0.17
